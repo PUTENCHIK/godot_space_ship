@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://cp5lluy7074dk"]
+
+[ext_resource type="Texture2D" uid="uid://bkwun6ey6lg6m" path="res://assets/background.jpg" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://ct270ndx0rht" path="res://scripts/main.gd" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://nqp7kiplgmay" path="res://scenes/player.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bbqj381kuh46u" path="res://scenes/obstacle.tscn" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://dlqkv8rjth5i" path="res://scripts/show_fps.gd" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://dqkrmbtkyqs4e" path="res://scenes/enemy.tscn" id="6_tefeu"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_tbgi4")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_o5qli")
+offset = Vector2(512, 384)
+
+[node name="Player" parent="." instance=ExtResource("2_0wfyh")]
+position = Vector2(520, 370)
+
+[node name="Obstacle" parent="." instance=ExtResource("3_jyhfs")]
+position = Vector2(392, 268)
+
+[node name="FPSDisplay" type="Label" parent="."]
+offset_left = 21.0
+offset_top = 10.0
+offset_right = 61.0
+offset_bottom = 33.0
+script = ExtResource("3_sugp2")
+
+[node name="Enemy" parent="." instance=ExtResource("6_tefeu")]
+position = Vector2(813, 638)

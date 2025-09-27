@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://nqp7kiplgmay"]
+
+[ext_resource type="Script" uid="uid://1efs3hh86dig" path="res://scripts/controlled.gd" id="1_dqkch"]
+[ext_resource type="Texture2D" uid="uid://mqvh8a7rkf13" path="res://assets/ship1.png" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://cbyi10dtg4wy" path="res://assets/shield.png" id="2_dqkch"]
+[ext_resource type="FontFile" uid="uid://dhu4rw2uot2lm" path="res://fonts/pixel-game.otf" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://bc4aikjmsag4a" path="res://assets/flame.png" id="4_qlg0r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
+radius = 43.081318
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_dqkch")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -64.0
+offset_top = -95.0
+offset_right = 64.0
+offset_bottom = -72.0
+theme_override_colors/font_color = Color(0.77579695, 0.09476899, 0.5008951, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9647059)
+theme_override_fonts/font = ExtResource("2_qhqgy")
+text = "Pink Princess"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="InfoLabel" type="Label" parent="."]
+offset_left = -144.0
+offset_top = -71.0
+offset_right = 144.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="ShipArea" type="Area2D" parent="."]
+
+[node name="ShipSprite" type="Sprite2D" parent="ShipArea"]
+texture = ExtResource("1_g2els")
+flip_v = true
+
+[node name="FlameSprite" type="Sprite2D" parent="ShipArea/ShipSprite"]
+visible = false
+position = Vector2(0, 31)
+texture = ExtResource("4_qlg0r")
+
+[node name="ShieldSprite" type="Sprite2D" parent="ShipArea/ShipSprite"]
+scale = Vector2(1.625, 1.625)
+texture = ExtResource("2_dqkch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShipArea"]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_dqkch")
