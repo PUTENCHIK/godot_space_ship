@@ -4,18 +4,18 @@ signal damaged
 
 var speed_max = 100
 var angular_velocity: float = 1.0
-var velocity: Vector2i = Vector2i(0, 0)
+var velocity: Vector2 = Vector2(0, 0)
 var random = RandomNumberGenerator.new()
 @onready var window = get_parent().get_window()
 @onready var size = get_node("AsteroidSprite").texture.get_size()
 
 func _on_area_entered(area: Area2D) -> void:
-	print(area)
-	damaged.emit()
+	if area.find_parent("Player"):
+		damaged.emit()
 
 func _ready() -> void:
-	velocity = Vector2i(random.randi_range(-speed_max, speed_max),
-						random.randi_range(-speed_max, speed_max))
+	velocity = Vector2(random.randf_range(-speed_max, speed_max),
+						random.randf_range(-speed_max, speed_max))
 	angular_velocity = random.randf_range(1, 5)
 
 func _process(delta: float) -> void:

@@ -28,4 +28,7 @@ offset_bottom = 33.0
 script = ExtResource("3_sugp2")
 
 [node name="Enemy" parent="." instance=ExtResource("6_tefeu")]
-position = Vector2(813, 638)
+position = Vector2(630, 471)
+
+[node name="Enemy2" parent="." instance=ExtResource("6_tefeu")]
+position = Vector2(694, 403)

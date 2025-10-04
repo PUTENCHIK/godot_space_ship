@@ -1,12 +1,14 @@
 extends Node2D
 
-const MAX_FORCE: float = 600
-const MAX_SPEED: float = 300
-const MAX_DISTANCE: float = 800
+const MAX_FORCE: float = 800
+const MAX_SPEED: float = 450
+const MAX_DISTANCE: float = 250
+const FEELER_LENGTH: float = 10
 
 var acceleration: Vector2 = Vector2(0, 0)
 var velocity: Vector2 = Vector2(0, 0)
 @onready var window = get_parent().get_window()
+@onready var line = get_node("EnemyArea/Line2D")
 
 func apply_force(force: Vector2):
 	acceleration = force
@@ -38,6 +40,84 @@ func seek(target: Vector2):
 
 func flee(target: Vector2):
 	apply_force(calc_steering(target, true, 300))
+
+func persue(target: Vector2, target_velocity: Vector2):
+	var direction = target - global_position
+	var speed: float = velocity.length()
+	if speed == 0:
+		speed = MAX_SPEED
+	var ahead_time: float = direction.length() / speed
+	var predict = target + target_velocity * ahead_time * 10
+	seek(predict)
+
+func evade(target: Vector2, target_velocity: Vector2):
+	var direction = target - global_position
+	var speed: float = velocity.length()
+	if speed == 0:
+		speed = MAX_SPEED
+	var ahead_time: float = direction.length() / speed
+	var predict = target + target_velocity * ahead_time * 10
+	flee(predict)
+
+func separation(others: Array[Node2D]):
+	var steering: Vector2 = Vector2.ZERO
+	var count: int = 0
+	for other in others:
+		if other.global_position == global_position:
+			continue
+		var direction: Vector2 = other.global_position - global_position
+		var distance: float = direction.length()
+		if distance >= 0 and distance < MAX_DISTANCE:
+			var away: Vector2 = -direction.normalized()
+			away *= 1 / distance
+			steering += away
+			count += 1
+	if count > 0:
+		steering /= count
+		steering = steering.normalized() * MAX_SPEED
+		steering -= velocity
+		steering = steering.limit_length(MAX_FORCE)
+		apply_force(steering)
+
+func alignment(others: Array[Node2D]):
+	var mean_velocity: Vector2 = Vector2.ZERO
+	var count: int = 0
+	for other in others:
+		var other_velocity = other.velocity
+		if other.global_position == global_position:
+			continue
+		var direction: Vector2 = other.global_position - global_position
+		var distance: float = direction.length()
+		if distance >= 0 and distance < MAX_DISTANCE:
+			mean_velocity += other_velocity
+			count += 1
+	if count > 0:
+		mean_velocity /= count
+		mean_velocity = mean_velocity.normalized() * MAX_SPEED
+		mean_velocity -= velocity
+		var steering = mean_velocity - velocity
+		apply_force(steering.limit_length(MAX_FORCE))
+
+func cohesion(others: Array[Node2D]):
+	var mean_position: Vector2 = Vector2.ZERO
+	var count: int = 0
+	for other in others:
+		if other.global_position == global_position:
+			continue
+		var direction: Vector2 = other.global_position - global_position
+		var distance: float = direction.length()
+		if distance >= 0 and distance < MAX_DISTANCE:
+			mean_position += other.global_position
+			count += 1
+	if count > 0:
+		mean_position /= count
+		seek(mean_position)
+
+func avoidance(others: Array[Node2D]):
+	var forward: Vector2 = velocity.normalized()
+	var center_feeler = global_position + forward * FEELER_LENGTH
+	line.points[0] = global_position
+	line.points[1] = center_feeler
 
 func update(delta: float):
 	velocity += acceleration * delta

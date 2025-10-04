@@ -10,6 +10,7 @@ const ROTATION_SPEED_MAX: float = 0.2
 var speed: float = 0
 var rotation_speed: float = 0
 var direction: Vector2 = Vector2(0, 0)
+var velocity: Vector2 = Vector2(0, 0)
 var shield_timer: float = SHIELD_RECOVERY_TIME
 @onready var window = get_parent().get_window()
 @onready var shield_sprite: Sprite2D = get_node("ShipArea/ShipSprite/ShieldSprite")
@@ -54,7 +55,8 @@ func process_simple_movement(delta) -> void:
 		speed = min(speed, SPEED_MAX)
 		flame_sprite.scale.y = remap(speed, 0, SPEED_MAX, 0, 1.5)
 	
-	position += delta * speed * calc_direction().normalized()
+	velocity = delta * speed * calc_direction().normalized()
+	position += velocity
 
 func process_space_movement(delta: float) -> void:
 	var local_speed: float = 0
@@ -70,6 +72,7 @@ func process_space_movement(delta: float) -> void:
 	direction += calc_direction() * local_speed
 	speed = direction.length()
 	position += delta * direction
+	velocity = delta * direction
 
 # И для простого, и для инерционного движения
 func loop_position() -> void:
@@ -94,8 +97,8 @@ func _process(delta: float) -> void:
 	#process_simple_movement(delta)
 	process_space_movement(delta)
 	process_flame()
-	#loop_position()
-	limit_position()
+	loop_position()
+	#limit_position()
 
 func damage_received() -> void:
 	shield_timer = 0

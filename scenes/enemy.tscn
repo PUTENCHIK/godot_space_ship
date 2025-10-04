@@ -17,3 +17,7 @@ texture = ExtResource("1_7p1mj")
 [node name="EnemyCollision" type="CollisionShape2D" parent="EnemyArea"]
 position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_md0e3")
+
+[node name="Line2D" type="Line2D" parent="EnemyArea"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 3.0
